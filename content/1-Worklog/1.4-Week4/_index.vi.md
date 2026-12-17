@@ -1,6 +1,6 @@
 ---
 title: "Worklog tuần 4"
-date: 2026-12-10
+date: 2026-10-23
 weight: 4
 chapter: false
 draft: true
@@ -9,14 +9,20 @@ pre: " <b> 1.4. </b> "
 
 ## Mục tiêu tuần 4
 
-Chờ người viết bổ sung mục tiêu và khoảng ngày thực tế.
+**Thời gian:** 19/10/2026 – 23/10/2026
 
-## Công việc
+- Bắt đầu làm quen với nhóm dịch vụ Serverless: AWS Lambda, Amazon DynamoDB và cách kết nối qua API Gateway.
 
-| Ngày | Công việc thực hiện | Kết quả / đầu ra | References / minh chứng |
-| --- | --- | --- | --- |
-| Chưa điền | Chưa ghi nhận | Chưa xác nhận | Chưa bổ sung |
+## Công việc triển khai trong tuần
 
-## Kết quả, khó khăn và bước tiếp theo
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 – 3 | - Tìm hiểu và thực hành AWS Lambda cơ bản với Node.js, xem log chạy trên CloudWatch | 19/10/2026 | 20/10/2026 | <https://000022.awsfcaj.com> |
+| 4 – 5 | - Tìm hiểu và thực hành Amazon DynamoDB (tạo bảng, Partition Key, Sort Key, GSI) | 21/10/2026 | 22/10/2026 | <https://000060.awsfcaj.com> |
+| 6 | - Đọc trước tài liệu nối API Gateway với Lambda<br>- Cập nhật worklog | 23/10/2026 | 23/10/2026 | <https://000066.awsfcaj.com/> |
 
-Chờ nhật ký cá nhân. Ghi rõ nội dung đã tự làm, nội dung phối hợp và việc chưa hoàn thành; liên kết commit hoặc phần Workshop tương ứng nếu có.
+## Kết quả đạt được tuần 4
+
+- Tạo và chạy thử được hàm Lambda bằng Node.js, biết cách kiểm tra log khi có lỗi.
+- Nắm được cách thiết kế khóa cơ bản trên DynamoDB (PK, SK, GSI) khác với cơ sở dữ liệu quan hệ.
+- Hiểu sơ bộ cách API Gateway chuyển tiếp request HTTP xuống Lambda.

@@ -135,4 +135,6 @@ Attending the *AWS Cloud Day and AI Day Hanoi - Watch Party* in Ho Chi Minh City
 
 ![Event 1 photo 10](/images/4-EventParticipated/4.1-Event1/event1-10.jpg)
 
+![Event 1 photo 11](/images/4-EventParticipated/4.1-Event1/event1-11.jpg)
+
 > **Summary:** The event gave me a clearer picture of Cloud and AI adoption in Vietnam, along with practical takeaways on shifting toward Agentic AI and integrating AI-DLC across the software lifecycle.

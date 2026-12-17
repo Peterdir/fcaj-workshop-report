@@ -135,4 +135,6 @@ Buổi *AWS Cloud Day and AI Day Hanoi - Watch Party* tại TP.HCM mang lại ch
 
 ![Ảnh sự kiện 1 - 10](/images/4-EventParticipated/4.1-Event1/event1-10.jpg)
 
+![Ảnh sự kiện 1 - 11](/images/4-EventParticipated/4.1-Event1/event1-11.jpg)
+
 > **Tổng kết:** Sự kiện giúp tôi nắm bắt rõ hơn bức tranh phát triển Cloud và AI tại Việt Nam, hiểu đúng về sự dịch chuyển sang Agentic AI cũng như cách áp dụng AI-DLC vào quy trình phát triển phần mềm thực tế.

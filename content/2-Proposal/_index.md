@@ -1,58 +1,121 @@
 ---
-title: "OmniInbox project proposal"
-date: 2026-12-10
+title: "Proposal"
+date: 2026-12-08
 weight: 2
 chapter: false
 draft: true
 pre: " <b> 2. </b> "
 ---
 
-# OmniInbox — Customer support on AWS
+# OmniInbox — Omnichannel Customer Support Inbox
 
-## 1. Summary and problem
+## 1. Executive Summary
 
-Small stores often switch between several applications to read and answer customer messages. A team of roughly two agents needs a shared conversation list to reduce missed messages, duplicate replies and unclear ownership. OmniInbox proposes one Agent Portal with real-time updates and conversation assignment.
+OmniInbox helps online stores consolidate customer messages into a unified interface where support agents can read and reply to conversations. The initial release targets small and medium stores with about 2 support agents, integrating Telegram as a live channel alongside three simulated channels (Shopee, Zalo, and WebChat). The solution uses an AWS Serverless architecture with regional resources deployed in Sydney (ap-southeast-2), combined with Amazon CloudFront and AWS WAF Global to distribute and protect web and API traffic while minimizing server management overhead.
 
-## 2. Objectives and scope
+## 2. Problem Statement
 
-Implement ingestion, history, assignment, replies and status tracking using a serverless architecture. Telegram is the real integration. Shopee, Zalo and WebChat are simulated to demonstrate channel normalization; their production APIs are not claimed as integrated. Two agents and 6,000 monthly messages are assumptions in plan v3, not measured traffic.
+### Current Problem
+Online stores engage customers across multiple platforms to maximize reach, causing messages to scatter across separate apps. With limited staff, this leads to missed inquiries, slow response times, and difficulty tracking which agent owns each conversation.
 
-Amazon Bedrock reply suggestions are optional and separate from core acceptance criteria. CDK recreation follows the manual baseline in an isolated environment.
+### Solution
+Build a unified chat portal where new messages appear in real time without page reloads, conversation history is persisted, and agents reply directly from a single interface. Each conversation tracks its status (open, pending, resolved) and assigned agent.
 
-## 3. Proposed solution
+### Benefits & Return on Investment (ROI)
+- Reduces time spent switching between messaging apps.
+- Supports conversation handoff between agents and prevents duplicate replies to the same customer.
+- For 2 support agents and 6,000 messages per month, the estimated infrastructure cost is **$8.50 per month**, excluding optional AI features and taxes. We propose setting a **$10 monthly budget** in AWS Budgets and receiving alerts when costs reach **80% and 100%** of that budget.
 
-| Area | Components | Responsibility |
+## 3. Solution Architecture
+
+Regional AWS resources are placed in Sydney (ap-southeast-2), while Amazon CloudFront and AWS WAF Global operate outside that Region. Web requests, REST API calls, and webhooks pass through CloudFront protected by an AWS WAF Web ACL; CloudFront routes traffic to Amazon S3 or Amazon API Gateway. Incoming messages flow through queues and processors before being stored and pushed to support agents.
+
+### OmniInbox Architecture
+
+![OmniInbox Architecture](/images/2-Proposal/omniinbox-architecture.png)
+
+### AWS Services Used
+- **Amazon API Gateway (REST and WebSocket) & AWS Lambda:** ingest, process, and send messages; push new updates to browsers in real time.
+- **Amazon SQS & Amazon DynamoDB:** decouple message processing with queues and store conversations and messages.
+- **Amazon CloudFront & AWS WAF:** a single distribution attached to a Global Web ACL to filter requests, enforce rate limits, and route web, REST API, and webhook traffic.
+- **Amazon S3:** hosts static web assets in a private bucket accessible only by CloudFront via Origin Access Control (OAC).
+- **Amazon Cognito, AWS IAM & AWS Systems Manager Parameter Store:** authenticate agents, enforce least-privilege access, and store secrets.
+- **Amazon CloudWatch, Amazon SNS & AWS CloudTrail:** monitor health, deliver alarms, and audit configuration changes.
+- **Amazon Bedrock (Optional):** generates reply suggestions for support agents.
+
+### Component Design
+- **Communication Channels:** Telegram (live channel) and three simulated channels (Shopee, Zalo, WebChat), always labeled as "Simulated".
+- **Web & API Entry Point:** WAF inspects requests at CloudFront; static assets are served from S3, while REST API and webhook requests are forwarded to API Gateway with caching disabled. The Web ACL attaches to CloudFront without a separate endpoint.
+- **Message Processors:** normalize payloads, enforce deduplication, persist records, and dispatch replies back to the originating channel.
+- **Agent Portal:** view, assign, and reply to conversations; authenticate directly against Cognito and receive real-time updates over a ticket-authenticated WebSocket connection. Both direct connections bypass the CloudFront Web ACL.
+
+## 4. Technical Implementation
+
+### Implementation Phases
+1. **Requirements & Architecture Design:** finalize scope, channels, inbound/outbound flows, and the architecture diagram.
+2. **Cost Estimation & Sizing:** prepare a pay-as-you-go baseline estimate for the approved architecture; defer CloudFront flat-rate plan comparisons and cost-tuning experiments until operational baseline metrics exist.
+3. **Frontend & AWS Service Integration:** build the agent portal and configure CloudFront + WAF, API Gateway, SQS/DLQ, DynamoDB, Cognito, and the Telegram bot webhook.
+4. **Testing, Hardening & Demo:** verify inbound/outbound messaging, deduplication, error/DLQ handling, security controls, and alarms; confirm REST API/webhook responses are uncached and direct API origin access is blocked to prevent WAF bypass; finalize documentation and demo.
+
+### Technical Requirements
+- An AWS account and a Telegram Bot.
+- Foundational knowledge of web applications and AWS Serverless services.
+- Frontend built with React/Vite; backend business logic running on Node.js 22.x on AWS Lambda (arm64 architecture).
+
+## 5. Timeline & Milestones
+
+- **Weeks 1–8:** learn and practice core AWS services.
+- **Week 9:** finalize project scope, architecture, and cost estimation.
+- **Weeks 10–11:** build and integrate frontend, backend, and AWS infrastructure.
+- **Week 12:** test, finalize documentation, and deliver the demo.
+
+## 6. Budget Estimation
+
+### Cost Assumptions
+
+- **Workload Scale:** 2 support agents, 8 hours/day, 22 days/month; 6,000 messages/month (3,000 inbound and 3,000 outbound replies).
+- **Web & API Traffic:** 10,000 static web requests and 12,000 REST API/webhook requests routed through the same CloudFront distribution and WAF (~22,000 requests/month total); API/webhook paths are uncached.
+- **Data Transfer:** estimated 1.12 GB/month from CloudFront to viewers (1 GB static web + 0.12 GB API responses) and 0.12 GB/month from CloudFront to the API origin. An additional 0.18 GB/month is allocated for WebSocket, Telegram, and other direct traffic (REST responses served through CloudFront are not double-counted).
+- **WebSocket & Lambda:** 21,120 connection minutes, 20,000 WebSocket messages, and at least 176 sessions/month. Adjusted Lambda load is ~19,276 invocations and 905.27 GB-seconds; the 12,000 REST requests include additional WebSocket ticket requests.
+- **Baseline Comparison Basis:** excludes CloudFront Free/flat-rate plans, Savings Bundles, and AWS credits; metered items are estimated at list prices before free-tier allowances. Cognito Lite and free-tier baseline items follow published pricing without adding services outside the approved architecture.
+
+### Monthly Infrastructure Cost Estimate
+
+| Item | USD/month |
+| --- | ---: |
+| API Gateway (REST + WebSocket) | 0.08 |
+| AWS Lambda | 0.02 |
+| Amazon SQS | 0.26 |
+| Amazon DynamoDB | 0.06 |
+| Amazon S3 | 0.03 |
+| Amazon CloudFront (web + REST API/webhook) | 0.17 |
+| Amazon Cognito | 0.00 |
+| AWS WAF (1 Global Web ACL, 2 rules, 22,000 requests) | 7.01 |
+| CloudWatch, SNS, CloudTrail, Parameter Store | 0.85 |
+| Direct data transfer outside CloudFront | 0.02 |
+| **Core Baseline Total (excluding Bedrock and tax)** | **8.50** |
+| Amazon Bedrock (optional, billed separately) | 0.06 |
+
+## 7. Risk Assessment
+
+### Risk Matrix
+
+| Risk | Likelihood | Impact |
 | --- | --- | --- |
-| Frontend | React 19, Vite 6, Tailwind 4 | Agent Portal and Customer Simulator |
-| Edge | Private S3/OAC, CloudFront, Global WAF | Web delivery; uncached REST/webhook behavior |
-| Authentication | Cognito | Agent login and protected REST authorizer |
-| Inbound | API Gateway, ingest Lambda, SQS/DLQ, normalizer | Webhooks, decoupling, deduplication and normalization |
-| Storage | Four DynamoDB tables | Conversations, messages, idempotency/tickets and connections |
-| Realtime/outbound | WS API, WS handler, API handler, outbound Lambda | Tickets, events, assignment and Telegram replies |
-| Operations | SSM, IAM, CloudWatch/SNS, CloudTrail | Secrets, permissions, logs/alarms and management audit trail |
+| Connection drop or message processing failure | Medium | High |
+| Unauthorized access | Medium | High |
+| Cost exceeding budget | Medium | Medium |
 
-The browser calls Cognito and WebSocket directly. Two CloudFront origins and WAF are the v3 target design; the origin guard must be verified in deployed code. Duy’s manual record dated 9 December uses Sydney, while the original design uses Singapore. Consistent placement of all resources has not been confirmed.
+### Mitigation Measures
+Use SQS queues and retry/DLQ policies; enforce Cognito authentication and least-privilege IAM roles; filter traffic with WAF at CloudFront and guard against direct REST API origin access. Configure CloudWatch error alarms and AWS Budgets at **$10/month** with alerts at 80% and 100%.
 
-## 4. Delivery and responsibilities
+### Contingency Plan
+Retain failed messages in the DLQ for reprocessing after resolution. Allow manual conversation refresh if real-time WebSocket updates drop. Fall back to canned response templates if optional AI is unavailable.
 
-Manual deployment with continuous evidence collection → testing/demo/baseline measurements → cost and clean-up documentation → isolated CDK recreation. Vi owns architecture/security/cost; Hoài Nam owns inbound/data/REST; Duy owns Telegram/WS/outbound/hosting; Nhật Anh owns frontend; Trung Nam owns observability/QA/editing. Individual contributions require supporting evidence.
+## 8. Expected Outcomes
 
-## 5. Acceptance criteria
+### Technical Deliverables
+A working demo supporting live two-way Telegram messaging alongside simulated multichannel flows in a single unified inbox with conversation status and assignment tracking.
 
-- Real two-way Telegram messaging on AWS, distinguished from local mock behavior.
-- Two agents receive WS updates; reconnect obtains a new ticket and resynchronizes history.
-- Cognito, one-use tickets, webhook secrets, role permissions and origin guard are tested.
-- Dedupe, retry, DLQ and outbound states match the deployed code/version.
-- Step-by-step screenshots, a demo video/link, measured p50/p95 with methodology, cost analysis and clean-up runbook.
-
-These are target criteria, not confirmed outcomes.
-
-## 6. Budget and risks
-
-Plan v3 records a **USD 8.50/month** core estimate, **USD 0.06** optional AI and a **USD 10/month** budget. No Calculator export or Billing evidence has been supplied to verify these figures, and Sydney pricing has not been confirmed. These are attributed planning figures, not a current quote or actual spend. Section 5.5 will add sources, pricing dates, assumptions, taxes/credits and optimization comparisons.
-
-Main risks include code/document/Region drift, duplicate external Telegram delivery, direct-origin access, missed events during reconnect and costs outside the baseline. Mitigations include inventory/version records, UNKNOWN delivery states, direct-origin testing, REST resynchronization, alarms and residual-resource checks.
-
-## 7. Expected deliverables
-
-A bilingual FCAJ report, 22-page workshop outline, frontend/backend source, sanitized evidence and recreation/clean-up runbooks. The Workshop records exact steps and results as evidence becomes available.
+### Long-Term Value
+Provides a foundation for adding additional live channels and AI assistance while serving as a practical AWS Serverless reference tailored to small e-commerce operations.

@@ -1,0 +1,9 @@
+/public/
+/resources/
+/.hugo_build.lock
+/.tools/
+/.cache/
+/.env*
+!.env.example
+Thumbs.db
+.DS_Store

@@ -1,0 +1,68 @@
+name: Validate and publish report
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish reviewed pages to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate report sources
+        run: node scripts/check-report.mjs
+      - name: Install the Hugo version used by the original template
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.134.3'
+          extended: true
+      - name: Verify the entire bilingual draft
+        run: hugo --buildDrafts --destination .cache/draft --baseURL https://example.invalid/fcaj-workshop-report/ --panicOnWarning
+      - name: Build reviewed pages
+        run: hugo --minify --destination public --baseURL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" --panicOnWarning
+      - name: Upload build for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-report
+          path: public
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-report
+          path: public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Deploy reviewed report
+        id: deployment
+        uses: actions/deploy-pages@v4

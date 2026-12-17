@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · OmniInbox</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:48rem;margin:12vh auto;padding:2rem;color:#232f3e}a{color:#925400}</style>
+</head>
+<body>
+  <h1>404</h1>
+  <p>{{ if eq .Site.Language.Lang "vi" }}Không tìm thấy trang. Nội dung có thể vẫn đang được viết.{{ else }}Page not found. The content may still be in draft.{{ end }}</p>
+  <a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Site.Language.Lang "vi" }}Về trang chủ{{ else }}Return home{{ end }}</a>
+</body>
+</html>

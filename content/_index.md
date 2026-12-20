@@ -28,7 +28,7 @@ draft: false
 
 &emsp; **Mentor:** Lữ Hoàn Thiện
 
-&emsp; **Internship Duration:** From 01/10/2026 to 18/12/2026
+&emsp; **Internship Duration:** From 01/10/2026 to 01/01/2027
 
 ![Profile photo of Lâm Khánh Duy](/images/avatar.jpg)
 

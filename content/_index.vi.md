@@ -28,7 +28,7 @@ draft: false
 
 &emsp; **Người hướng dẫn:** Lữ Hoàn Thiện
 
-&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 18/12/2026
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
 
 ![Ảnh đại diện của Lâm Khánh Duy](/images/avatar.jpg)
 

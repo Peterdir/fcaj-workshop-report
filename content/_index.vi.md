@@ -1,33 +1,43 @@
 ---
-title: "OmniInbox — Báo cáo đồ án AWS"
-date: 2026-12-10
+title: "Báo cáo thực tập"
+date: 2026-12-19
 weight: 1
 chapter: false
 draft: false
 ---
 
-# OmniInbox — Hộp thư chăm sóc khách hàng đa kênh
+# Báo cáo thực tập
 
-OmniInbox là đồ án thuộc chương trình AWS First Cloud AI Journey, xây dựng hộp thư hợp nhất cho cửa hàng trực tuyến có nhóm chăm sóc khách hàng nhỏ. Agent Portal hỗ trợ xem, phân công và trả lời hội thoại; Customer Simulator tạo dữ liệu thử cho các kênh mô phỏng.
+### Thông tin sinh viên:
 
-**Phạm vi:** Telegram là kênh thật; Shopee, Zalo và WebChat là mô phỏng. Amazon Bedrock là phần mở rộng tùy chọn. Frontend sử dụng React/Vite; backend gồm Lambda, API Gateway, SQS và DynamoDB.
+&emsp; **Họ và tên:** Lâm Khánh Duy
 
-{{% notice info %}}
-Đây là bản báo cáo đang viết, bắt đầu ngày 10/12/2026. Thiết kế và hành vi trong mã nguồn không thay thế kết quả kiểm thử AWS. Bản công bố chỉ hiển thị các trang đã review; chạy local với `--buildDrafts` để đọc toàn bộ khung.
-{{% /notice %}}
+&emsp; **Số điện thoại:** 0832410546
 
-## Hồ sơ người viết
+&emsp; **Email:** khanhduylam280505@gmail.com
 
-Thông tin họ tên đầy đủ, trường/ngành/lớp, kỳ thực tập và ảnh cá nhân sẽ được bổ sung sau khi người viết xác nhận. Không sử dụng hồ sơ ví dụ của template.
+&emsp; **Trường:** Đại học Công nghệ Kỹ thuật Thành phố Hồ Chí Minh
 
-## Bố cục báo cáo
+&emsp; **Ngành:** Công nghệ thông tin
 
-1. **Worklog:** nhật ký 12 tuần có References và kết quả thật.
-2. **Proposal:** bài toán, giải pháp, phạm vi, nguồn lực và chi phí.
-3. **Blogs:** ba bài kỹ thuật đã đăng cùng liên kết.
-4. **Events:** hoạt động thực sự tham gia và minh chứng.
-5. **Workshop:** triển khai thủ công, kiểm thử, cost, clean-up, định hướng CDK.
-6. **Tự đánh giá:** đóng góp cá nhân gắn với bằng chứng.
-7. **Góp ý:** trải nghiệm và đề xuất của người viết.
+&emsp; **Lớp:** UTE-SS4
 
-{{% children /%}}
+&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+
+&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+
+&emsp; **Người hướng dẫn:** Lữ Hoàn Thiện
+
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 18/12/2026
+
+![Ảnh đại diện của Lâm Khánh Duy](/images/avatar.jpg)
+
+### Nội dung báo cáo
+
+1.  [Worklog](1-Worklog/)
+2.  [Proposal](2-Proposal/)
+3.  [Các bài blogs đã đăng](3-BlogsPosted/)
+4.  [Các events đã tham gia](4-EventParticipated/)
+5.  [Workshop](5-Workshop/)
+6.  [Tự đánh giá](6-Self-evaluation/)
+7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)

@@ -1,50 +1,50 @@
 ---
 title: "Chia sẻ và góp ý"
-date: 2026-12-17
+date: 2026-12-18
 weight: 7
 chapter: false
-draft: true
+draft: false
 pre: " <b> 7. </b> "
 ---
 
 ### Đánh giá chung
 
 **1. Môi trường làm việc**  
-Môi trường thực tập tại **AWS First Cloud AI Journey (FCAJ)** khá cởi mở, thân thiện và có tính thực tế cao. Hệ thống bài lab trên `cloudjourney.awsfcaj.com` được tổ chức rõ ràng, đi kèm các buổi sự kiện cộng đồng nên không khí học hỏi rất tích cực, giúp thực tập sinh dễ hòa nhập.
+Môi trường thực tập tại **AWS First Cloud AI Journey (FCAJ)** khá thoải mái và thiên về thực hành. Lộ trình lab trên `cloudjourney.awsfcaj.com` chia theo từng chủ đề rõ ràng, kèm thêm các buổi Community Day nên người mới dễ theo kịp.
 
 **2. Sự hỗ trợ của mentor và team admin**  
-Team admin và các anh chị mentor hỗ trợ kịp thời về quy định thực tập, tài liệu hướng dẫn cũng như định hướng chung trong suốt kỳ thực tập. Cách hướng dẫn gợi mở để thực tập sinh tự tìm hiểu và tự gỡ lỗi trước khi hỏi giúp tôi chủ động hơn nhiều khi tiếp cận công nghệ mới.
+Team admin và các anh chị mentor hỗ trợ nhanh các vấn đề liên quan đến quy định thực tập, tài khoản AWS và định hướng làm đồ án. Việc các anh chị gợi ý hướng tra tài liệu để thực tập sinh tự gỡ lỗi trước giúp tôi quen cách đọc log và tự xử lý vấn đề hơn.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Nội dung chương trình rất sát với chuyên ngành Software Engineering. Các kiến thức nền về mạng, cơ sở dữ liệu và phát triển ứng dụng web học ở trường được áp dụng trực tiếp vào các dịch vụ AWS như IAM, VPC, Lambda, DynamoDB, API Gateway và CloudFront.
+Nội dung chương trình bám sát ngành Công nghệ thông tin. Những kiến thức nền học ở trường về mạng máy tính, cơ sở dữ liệu và lập trình web được đem vào áp dụng trực tiếp khi làm việc với IAM, VPC, Lambda, DynamoDB, API Gateway và CloudFront.
 
 **4. Cơ hội học hỏi và phát triển kỹ năng**  
-Bên cạnh kỹ năng thực hành trực tiếp trên AWS, tôi rèn thêm được thói quen tự nghiên cứu tài liệu kỹ thuật, viết báo cáo song ngữ có minh chứng rõ ràng và cập nhật nhiều góc nhìn thực tế từ các buổi Watch Party, Community Day do chương trình tổ chức.
+Ngoài việc tự tay cấu hình các dịch vụ AWS, tôi học thêm được cách đọc tài liệu chính thức của AWS, ghi chép lại cấu hình có ảnh minh chứng rõ ràng và lắng nghe kinh nghiệm triển khai thực tế qua các buổi Watch Party và Community Day.
 
 **5. Văn hóa và tinh thần đồng đội**  
-Văn hóa tại FCAJ rất cởi mở và đề cao tinh thần chia sẻ. Các anh chị đi trước, diễn giả và các bạn thực tập sinh đều sẵn sàng trao đổi kinh nghiệm, giải đáp thắc mắc và hỗ trợ nhau trong các buổi sự kiện cũng như quá trình học tập, tạo cảm giác gắn kết dù phần lớn thời gian làm việc khá linh hoạt.
+Không khí trong cộng đồng FCAJ cởi mở, mọi người sẵn sàng chia sẻ khi có người gặp lỗi hoặc cần góp ý. Dù thời gian làm việc khá linh hoạt, quá trình ghép bài và phối hợp làm đồ án nhóm giúp tôi rèn thêm cách trao đổi thông số kỹ thuật rõ ràng với đồng đội.
 
 **6. Chính sách và hỗ trợ cho thực tập sinh**  
-Chương trình có lịch trình linh hoạt, phù hợp với sinh viên vẫn đang học tại trường. Việc được hướng dẫn nhận AWS credits để thực hành trên hạ tầng thật cùng cơ hội tham gia các sự kiện Community Day miễn phí là điểm hỗ trợ rất thiết thực.
+Lịch thực tập linh hoạt nên tôi vẫn cân bằng được với lịch học ở trường. Việc được hướng dẫn nhận AWS credits để chạy thực tế trên tài khoản thật và tham gia các buổi Community Day miễn phí là hỗ trợ rất thiết thực cho sinh viên.
 
 ---
 
 ### Một số câu hỏi khác
 
 - **Điều tôi hài lòng nhất trong thời gian thực tập:**  
-  Được tiếp cận lộ trình học AWS bài bản đi kèm môi trường thực hành thật, đồng thời được tham gia các buổi chia sẻ chuyên môn trực tiếp với chuyên gia và cộng đồng Cloud tại Việt Nam.
+  Được tự tay triển khai một hệ thống Serverless chạy thật trên AWS cùng nhóm, xử lý các lỗi phát sinh ngoài thực tế thay vì chỉ làm bài tập trên máy cá nhân.
 
 - **Điều tôi nghĩ chương trình có thể cải thiện cho các khóa sau:**  
-  Một số bài lab trên cổng tài liệu dùng giao diện AWS Console cũ hơn so với giao diện AWS hiện tại, nên nếu có ghi chú cập nhật nhanh những thay đổi lớn sẽ giúp thực tập sinh mới đỡ mất thời gian dò lại.
+  Hiện tại tôi hài lòng với môi trường và cách tổ chức của chương trình nên chưa có đề xuất thay đổi gì thêm.
 
 - **Nếu giới thiệu cho bạn bè, tôi có khuyên họ tham gia FCAJ không?**  
-  Có. Đây là môi trường phù hợp cho sinh viên muốn tự tay thực hành Cloud/AWS từ nền tảng đến triển khai thực tế, rèn tính tự học và mở rộng kết nối trong cộng đồng công nghệ.
+  Có, nhất là với các bạn muốn tự học và thực hành Cloud/AWS bài bản từ cơ bản đến lúc dựng được sản phẩm chạy thật.
 
 ---
 
 ### Đề xuất và mong muốn
 
 - **Đề xuất cải thiện trải nghiệm thực tập:**  
-  Có thể tổ chức thêm một số buổi giao lưu hoặc hỏi đáp ngắn giữa mentor và thực tập sinh ở giai đoạn giữa kỳ để kịp thời tháo gỡ các thắc mắc chung về kỹ thuật và quy trình nộp báo cáo.
+  Có thể tổ chức thêm 1–2 buổi hỏi đáp ngắn ở khoảng giữa kỳ để thực tập sinh hỏi trực tiếp các vướng mắc về kỹ thuật và quy chuẩn nộp báo cáo.
 - **Định hướng tiếp theo:**  
-  Sau kỳ thực tập, tôi muốn tiếp tục tìm hiểu sâu hơn về Infrastructure as Code (AWS SAM / AWS CDK), bảo mật và tối ưu chi phí trên AWS, cũng như tiếp tục tham gia các hoạt động cộng đồng của FCAJ.
+  Sau kỳ thực tập, tôi dự định tìm hiểu sâu hơn về Infrastructure as Code (AWS SAM / AWS CDK), bảo mật và tối ưu chi phí trên AWS, đồng thời tiếp tục tham gia các hoạt động của cộng đồng FCAJ.

@@ -3,11 +3,11 @@ title: "Self-evaluation"
 date: 2026-12-17
 weight: 6
 chapter: false
-draft: true
+draft: false
 pre: " <b> 6. </b> "
 ---
 
-During my internship with the **AWS First Cloud AI Journey (FCAJ)** program from **28/09/2026** to **18/12/2026**, I had the chance to practice AWS services hands-on, moving from foundational services (IAM, VPC, EC2, S3, RDS) to a Serverless architecture. In our team project **OmniInbox**, I was responsible for **Telegram Bot & SSM Parameter Store setup, the WebSocket API (`omni-ws-handler`), the outbound Lambda (`omni-outbound-sender`), and frontend hosting with private S3 + OAC + CloudFront**, as well as capturing evidence and documenting sections `5.3.4` and `5.3.6`.
+During my internship with the **AWS First Cloud AI Journey (FCAJ)** program from **01/10/2026** to **18/12/2026**, I had the chance to practice AWS services hands-on, moving from foundational services (IAM, VPC, EC2, S3, RDS) to a Serverless architecture. In our team project **OmniInbox**, I was responsible for **Telegram Bot & SSM Parameter Store setup, the WebSocket API (`omni-ws-handler`), the outbound Lambda (`omni-outbound-sender`), and frontend hosting with private S3 + OAC + CloudFront**, as well as capturing evidence and documenting sections `5.3.4` and `5.3.6`.
 
 Working on a real team deployment gave me a much better understanding of how AWS services connect in practice compared to isolated labs—especially reading logs, verifying IAM permissions, troubleshooting CloudFront/S3 issues, and coordinating configuration handoffs with teammates.
 

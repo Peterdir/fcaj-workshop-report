@@ -3,97 +3,48 @@ title: "Event 2: FCAJ Community Day 31/10"
 date: 2026-10-31
 weight: 2
 chapter: false
-draft: true
+draft: false
 pre: " <b> 4.2. </b> "
 ---
 
-# Event Report: "First Cloud AI Journey: Community Day 31/10"
+# Event Recap: "First Cloud AI Journey: Community Day 31/10"
 
-## Event Objectives
-- **Share practical experiences:** How enterprises build, automate, and scale software development workflows.
-- **Update technical knowledge:** Explore AWS Lambda, Amazon SQS, Serverless, and asynchronous processing systems.
-- **Career orientation:** Help students understand what skills to prepare for internships and careers in Cloud/Software Engineering.
-- **Encourage Open Source participation:** Guide contributors on how to participate in open-source projects to develop skills and build professional portfolios.
+**Date:** 31/10/2026
+
+The FCAJ Community Day on 31/10 in Ho Chi Minh City focused on two practical topics for engineering students: integrating AI agents into real software development workflows and getting started with Open Source contributions.
 
 ## Speakers
-- **Thinh Nguyen** - STYL Solutions
-- **Henry Duc Bui** - CloudThinker
-- **Hung Tran** - NAB
-- **Dao Luong** - FCAJ
-- **Khanh Duong** - FCAJ
-- **Tuan Tran** - FCAJ
+- **Thinh Nguyen** – STYL Solutions
+- **Henry Duc Bui** – CloudThinker
+- **Hung Tran** – NAB
+- **Dao Luong** – FCAJ
+- **Khanh Duong** – FCAJ
+- **Tuan Tran** – FCAJ
 
 ---
 
-## Key Highlights
+## Key Takeaways
 
-### 1. Lessons Learned from Building Software Factories
-- **AI is transforming the software development workflow:** Instead of developers writing all the code manually, they can provide ideas, requirements, and objectives for AI Agents to analyze, implement, and create Pull Requests on GitHub.
-- **Talk first, code last:** Prioritize discussion, requirement analysis, and solution alignment before writing code. The workflow follows: *Talk → Decide → Ticket → Build*.
-- **Focus on goals rather than step-by-step instructions:** When delegating tasks to AI, clearly describe the desired outcome and let the AI propose implementation approaches.
-- **Managing and orchestrating multiple AI Agents:** Build a centralized workspace that allows AI to access documentation, source code, and necessary systems.
-- **Automating the development workflow:** AI can generate small Pull Requests, assist in risk assessment, auto-merge, and leverage shared test results to save time.
+### 1. Lessons from Building AI-Assisted Software Workflows
+The first talk walked through a *Talk → Decide → Ticket → Build* approach—aligning on the problem and solution before writing code. Instead of micromanaging every line, engineers define clear goals, constraints, and acceptance criteria so AI coding agents can propose options, implement changes, and open small Pull Requests that are easier to review and test automatically. Keeping shared docs and conventions in a central place also helps agents stay consistent across repositories.
 
-### 2. Getting Started and Staying Consistent with Open Source Contributions
-- **Open Source Contribution Challenges:** Difficulties when starting to contribute to large open-source projects like Kubernetes and Cilium, especially competition among contributors to claim and complete issues.
-- **Long Review Time:** The Pull Request review process can take a long time; the speaker shared an example of waiting up to 6 months for a first review.
-- **Clear and Simple Issues:** Select issues with clear requirements and manageable scope, using GitHub labels such as `good first issue`, `triaged`, and `ready to implement` to identify suitable tasks.
-- **Batch Change & Refactoring:** Take advantage of large-scale code changes or refactoring tasks that follow clear implementation rules to contribute to major projects.
+### 2. Starting and Sustaining Open Source Contributions
+The Open Source session was refreshingly honest about the hurdles of contributing to large projects like Kubernetes or Cilium: beginner-friendly issues get claimed quickly, and maintainer reviews can take months (one example took six months just for the first review). A realistic way to start is filtering for well-scoped labels such as `good first issue`, `triaged`, or `ready to implement`, focusing on clean small changes or well-defined refactoring tasks, and staying consistent over time rather than chasing PR counts.
 
 ---
 
-## Key Learnings
+## Personal Takeaways & Application
 
-### Software Development Mindset with AI
-- **Talk first, code last:** Prioritize discussion, problem analysis, and solution alignment before starting to write code.
-- **Goal-oriented prompting:** Focus on describing objectives and desired outcomes rather than instructing AI step by step.
-- **Prompt for divergence:** Ask AI to propose multiple approaches and analyze pros and cons before selecting the optimal solution.
-- **Human-AI collaboration:** Humans play the role of guiding direction, making decisions, and controlling quality, while AI Agents assist in executing technical tasks.
+- Clarifying requirements and design before coding—and keeping Pull Requests small—saves review time and reduces merge headaches whether writing code manually or with AI tools.
+- When prompting AI tools, describing constraints and asking for a couple of trade-off options produces much better results than jumping straight into implementation.
+- Open Source contribution is not limited to big features; reading unfamiliar codebases, fixing small bugs, and responding patiently to maintainer feedback are great practice. I plan to look for beginner issues in Java/Spring Boot or React/TypeScript repositories.
 
-### Software Development Workflow with AI Agents
-- **Talk → Decide → Ticket → Build:** The software development process starts from discussing with AI, aligning on a solution, creating tasks, and letting AI Agents execute them.
-- **AI-driven development:** Use AI Agents to assist with writing code, refactoring, testing, and creating Pull Requests on GitHub.
-- **Centralized agent control:** Organize a centralized management directory containing documentation, skills, and guidelines so AI Agents can work across multiple repositories and environments.
-- **Small Pull Requests:** Break down source code changes into smaller pieces for easier review, testing, risk assessment, and automated merging when safety conditions are met.
+## Reflection
 
-### Open Source Contribution Mindset
-- **Open Source Mindset:** Contributing to open source is not just about writing code; it also involves understanding the system, reading documentation, communicating with maintainers, and following the project's development workflow.
-- **Consistency over Quantity:** Prioritize maintaining regular, high-quality contributions rather than focusing solely on the number of Pull Requests.
-- **Overcoming Contribution Barriers:** Understand common challenges such as lengthy review times, competition for claiming issues, and lack of confidence when contributing to large projects.
-- **Community Collaboration:** Learn how to communicate, receive feedback, and collaborate with maintainers as well as other contributors.
+The sessions felt down-to-earth because the speakers shared real frustrations and trade-offs instead of only polished success stories. It reinforced that as AI takes over more repetitive coding, problem-solving, system design, and persistence in real engineering workflows become even more important.
 
 ---
 
-## Practical Applications
-- **Adopt an AI-driven workflow:** Use the *Talk → Decide → Ticket → Build* process when developing new features in projects.
-- **Improve prompting skills:** Clearly describe requirements, goals, constraints, and expected outcomes so AI can propose more effective solutions.
-- **Integrate AI coding agents:** Use Codex or other AI coding tools to assist with source code analysis, feature development, refactoring, and debugging.
-- **Implement GitHub Pull Request workflow:** Break work down into independent Pull Requests, combining code review and automated testing before merging.
-- **Start Open Source Contributing:** Look for repositories that match current knowledge, prioritizing projects using Java, Spring Boot, React, or TypeScript.
-- **Find Good First Issues:** Use GitHub labels like `good first issue`, `help wanted`, and `triaged` to select issues that match current capabilities.
-
----
-
-## Event Experience
-
-Attending the *FCAJ Community Day* workshop in Ho Chi Minh City gave me a practical view of how tech companies are adapting their development workflows around AI, as well as what it actually takes to start contributing to large open-source projects.
-
-### Learning from Speakers' Real-World Experiences
-- Speakers shared practical experiences in building and operating a Software Factory model involving AI Agents.
-- Gained a clearer understanding of how enterprises use AI to automate software development, from requirement analysis to coding, creating Pull Requests, and testing.
-- Speakers shared the difficulties of starting out in the Open Source community, including long review wait times and competition when selecting issues.
-- Even with solid coding skills, contributing to major projects still takes patience to read through the codebase, follow project conventions, and work through review feedback.
-
-### Key Takeaways
-- AI is not just a coding tool, but can participate in multiple stages of the Software Development Life Cycle (SDLC).
-- Problem-solving and system design skills are becoming increasingly important as AI automates many programming tasks.
-- **Start small, stay consistent:** Begin with small tasks that match your abilities and maintain consistent contributions.
-- **Issue selection matters:** Choosing the right issue saves time, reduces friction, and increases the likelihood of completing a Pull Request.
-
----
-
-## Event Photos
+## Event Photo
 
 ![Event 2 photo](/images/4-EventParticipated/4.2-Event2/event2-1.jpg)
-
-> **Summary:** The event introduced me to the Software Factory workflow (*Talk → Decide → Ticket → Build*) and practical ways to work with AI coding agents, while giving me a clear roadmap for making my first consistent open-source contributions.

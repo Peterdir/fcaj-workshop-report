@@ -3,7 +3,7 @@ title: "Worklog tuần 2"
 date: 2026-10-09
 weight: 2
 chapter: false
-draft: true
+draft: false
 pre: " <b> 1.2. </b> "
 ---
 
@@ -11,24 +11,22 @@ pre: " <b> 1.2. </b> "
 
 **Thời gian:** 05/10/2026 – 09/10/2026
 
-- Tìm đồng đội làm Project và tìm hiểu các gói hỗ trợ của AWS Support.
-- Thực hành các dịch vụ nền tảng trên AWS: IAM, Amazon VPC, Amazon EC2 và AWS CLI.
+- Tìm hiểu quản lý chi phí AWS, các gói hỗ trợ AWS Support và kiểm soát truy cập với AWS IAM.
+- Thực hành Amazon EC2, Amazon EBS, AWS CLI và kết nối lập nhóm cho đồ án thực tập.
 
 ## Công việc triển khai trong tuần
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Tìm đồng đội làm Project chung<br>- Tìm hiểu AWS Support<br>- Cập nhật worklog | 05/10/2026 | 05/10/2026 | <https://cloudjourney.awsfcaj.com/> |
-| 3 | - Thực hành lab AWS IAM<br>- Thực hành cấp quyền cho ứng dụng truy cập dịch vụ AWS thông qua IAM Role | 06/10/2026 | 06/10/2026 | <https://cloudjourney.awsfcaj.com/> |
-| 4 | - Thực hành lab Amazon VPC | 07/10/2026 | 07/10/2026 | <https://cloudjourney.awsfcaj.com/> |
-| 5 | - Thực hành lab Amazon EC2 | 08/10/2026 | 08/10/2026 | <https://cloudjourney.awsfcaj.com/> |
-| 6 | - Học cách sử dụng AWS CLI trên Amazon EC2<br>- Cập nhật worklog | 09/10/2026 | 09/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 2 | - Tìm hiểu quản lý chi phí AWS (Billing, Cost Explorer, thiết lập cảnh báo AWS Budgets)<br>- Tìm hiểu các gói hỗ trợ của AWS Support và cách tạo support case | 05/10/2026 | 05/10/2026 | <https://000007.awsfcaj.com/> |
+| 3 | - Thực hành lab AWS IAM (User, Group, Role, Policy, nguyên tắc Least Privilege)<br>- Thực hành cấp quyền cho EC2 truy cập dịch vụ AWS thông qua IAM Role | 06/10/2026 | 06/10/2026 | <https://000002.awsfcaj.com/> |
+| 4 | - Kết nối và lập nhóm cho đồ án cuối kỳ<br>- Ôn tập AWS Shared Responsibility Model và các nguyên tắc bảo mật cơ bản trên IAM | 07/10/2026 | 07/10/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 5 | - Thực hành cơ bản Amazon EC2 & EBS (khởi tạo instance, Security Group, Key Pair, gắn volume) | 08/10/2026 | 08/10/2026 | <https://000004.awsfcaj.com/> |
+| 6 | - Học cách sử dụng AWS CLI để thao tác với tài nguyên AWS<br>- Cập nhật worklog tuần 2 | 09/10/2026 | 09/10/2026 | <https://cloudjourney.awsfcaj.com/> |
 
 ## Kết quả đạt được tuần 2
 
-- Hiểu các gói hỗ trợ của AWS, biết cách tạo support case và theo dõi trạng thái xử lý.
-- Hiểu rõ khái niệm IAM (Role, Group, Policy, User), tạo được IAM User với quyền cụ thể và IAM Group để quản lý người dùng.
-- Tạo và cấu hình IAM Role cho dịch vụ AWS, cho phép EC2 truy cập S3 mà không cần hardcode access key.
-- Hiểu và sử dụng được cơ bản AWS CLI để quản lý tài nguyên AWS.
-- Nắm được khái niệm chung về VPC (subnet, địa chỉ public/private).
-- Tạo và sử dụng được cơ bản Amazon EC2.
+- Hiểu rõ cách theo dõi chi phí qua AWS Budgets và cách tạo yêu cầu hỗ trợ qua AWS Support.
+- Nắm vững các thành phần của AWS IAM và áp dụng IAM Role thay vì hardcode access key.
+- Khởi tạo, kết nối được Amazon EC2, thao tác cơ bản với EBS và sử dụng AWS CLI.
+- Thành lập nhóm chuẩn bị cho đồ án thực tập cuối kỳ.

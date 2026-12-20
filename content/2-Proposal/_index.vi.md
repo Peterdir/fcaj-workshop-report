@@ -3,7 +3,7 @@ title: "Bản đề xuất"
 date: 2026-12-08
 weight: 2
 chapter: false
-draft: true
+draft: false
 pre: " <b> 2. </b> "
 ---
 

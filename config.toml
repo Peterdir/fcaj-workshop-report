@@ -11,7 +11,7 @@ home = ["HTML", "RSS", "JSON"]
 [params]
 themeVariant = "workshop"
 description = "OmniInbox — AWS First Cloud AI Journey project report"
-author = ""
+author = "Lâm Khánh Duy"
 showVisitedLinks = true
 disableBreadcrumb = false
 disableNextPrev = false
@@ -21,10 +21,34 @@ title = "OmniInbox · FCAJ Report"
 weight = 1
 languageName = "English"
 
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 20
+
 [Languages.vi]
 title = "OmniInbox · Báo cáo FCAJ"
 weight = 2
 languageName = "Tiếng Việt"
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 20
 
 [markup.goldmark.renderer]
 unsafe = true

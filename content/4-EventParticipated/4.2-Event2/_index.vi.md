@@ -3,97 +3,52 @@ title: "Sự kiện 2: FCAJ Community Day 31/10"
 date: 2026-10-31
 weight: 2
 chapter: false
-draft: true
+draft: false
 pre: " <b> 4.2. </b> "
 ---
 
 # Bài thu hoạch "First Cloud AI Journey: Community Day 31/10"
 
-## Mục đích của sự kiện
-- **Chia sẻ kinh nghiệm thực tế:** Cách các doanh nghiệp xây dựng, tự động hóa và mở rộng quy trình phát triển phần mềm.
-- **Cập nhật kiến thức công nghệ:** Tìm hiểu AWS Lambda, Amazon SQS, Serverless và hệ thống xử lý bất đồng bộ.
-- **Định hướng nghề nghiệp:** Giúp sinh viên biết cần chuẩn bị kỹ năng gì để thực tập và làm việc trong ngành Cloud/Software Engineering.
-- **Khuyến khích tham gia Open Source:** Hướng dẫn đóng góp vào các dự án mã nguồn mở để phát triển kỹ năng và xây dựng hồ sơ nghề nghiệp.
+**Thời gian:** 31/10/2026
+
+Buổi FCAJ Community Day ngày 31/10 tại TP.HCM tập trung vào hai chủ đề khá sát với sinh viên công nghệ hiện nay: cách áp dụng AI Agent vào quy trình làm phần mềm thực tế ở doanh nghiệp và kinh nghiệm bắt đầu đóng góp cho các dự án mã nguồn mở (Open Source).
 
 ## Danh sách diễn giả
-- **Thinh Nguyen** - STYL Solutions
-- **Henry Duc Bui** - CloudThinker
-- **Hung Tran** - NAB
-- **Dao Luong** - FCAJ
-- **Khanh Duong** - FCAJ
-- **Tuan Tran** - FCAJ
+- **Thinh Nguyen** – STYL Solutions
+- **Henry Duc Bui** – CloudThinker
+- **Hung Tran** – NAB
+- **Dao Luong** – FCAJ
+- **Khanh Duong** – FCAJ
+- **Tuan Tran** – FCAJ
 
 ---
 
-## Nội dung nổi bật
+## Những nội dung đáng chú ý
 
-### 1. Những bài học kinh nghiệm từ việc xây dựng các nhà máy sản xuất phần mềm
-- **AI đang thay đổi quy trình phát triển phần mềm:** Thay vì lập trình viên trực tiếp viết toàn bộ code, họ có thể đưa ra ý tưởng, yêu cầu và mục tiêu để AI Agent phân tích, triển khai và tạo Pull Request trên GitHub.
-- **Talk first, code last:** Ưu tiên thảo luận, phân tích yêu cầu và thống nhất giải pháp trước khi bắt đầu viết code. Quy trình gồm: *Talk → Decide → Ticket → Build*.
-- **Tập trung vào mục tiêu thay vì hướng dẫn từng bước:** Khi giao việc cho AI, cần mô tả rõ kết quả mong muốn và để AI đề xuất các phương án thực hiện.
-- **Quản lý và điều phối nhiều AI Agent:** Xây dựng môi trường làm việc tập trung, giúp AI truy cập tài liệu, source code và các hệ thống cần thiết.
-- **Tự động hóa quy trình phát triển:** AI có thể tạo các Pull Request nhỏ, hỗ trợ đánh giá rủi ro, tự động merge và tận dụng kết quả kiểm thử chung để tiết kiệm thời gian.
+### 1. Kinh nghiệm xây dựng quy trình làm phần mềm với AI Agent
+Phần chia sẻ này nói về cách một số nhóm kỹ thuật tổ chức công việc theo hướng *Talk → Decide → Ticket → Build* (thảo luận và chốt phương án trước, viết code sau). Thay vì ngồi gõ toàn bộ từng dòng code hoặc chỉ dẫn AI từng bước vụn vặt, lập trình viên tập trung mô tả rõ mục tiêu, yêu cầu và ràng buộc để AI Agent đề xuất hướng làm, viết code và tạo các Pull Request nhỏ dễ review.
 
-### 2. Bắt đầu và duy trì tính nhất quán với việc đóng góp vào mã nguồn mở
-- **Open Source Contribution Challenges:** Những khó khăn khi bắt đầu đóng góp vào các dự án mã nguồn mở lớn như Kubernetes và Cilium, đặc biệt là sự cạnh tranh giữa các contributors để nhận và hoàn thành issues.
-- **Long Review Time:** Quá trình review Pull Request có thể kéo dài, diễn giả đưa ra ví dụ phải chờ đến 6 tháng để nhận được lần review đầu tiên.
-- **Clear and Simple Issues:** Lựa chọn những issues có yêu cầu rõ ràng, phạm vi phù hợp và sử dụng GitHub labels như `good first issue`, `triaged`, `ready to implement` để xác định công việc.
-- **Batch Change & Refactoring:** Tận dụng các công việc thay đổi hoặc tái cấu trúc code trên diện rộng nhưng có quy tắc triển khai rõ ràng để đóng góp vào các dự án lớn.
+Ngoài ra, diễn giả cũng chia sẻ cách gom tài liệu dự án, quy ước và hướng dẫn về một chỗ tập trung để AI đọc đúng ngữ cảnh khi làm việc trên nhiều repo, kết hợp chạy test tự động trước khi merge.
+
+### 2. Bắt đầu và duy trì đóng góp cho mã nguồn mở
+Ở phần Open Source, diễn giả kể khá thực tế về những rào cản khi mới tham gia các dự án lớn như Kubernetes hay Cilium: issue dễ thường có nhiều người tranh nhau nhận, còn thời gian chờ maintainer review có thể kéo dài rất lâu (có ví dụ phải đợi tới 6 tháng mới có lượt review đầu tiên).
+
+Để không bị nản, cách tiếp cận hợp lý là lọc các issue rõ ràng qua các nhãn như `good first issue`, `triaged` hoặc `ready to implement`, ưu tiên các thay đổi nhỏ gọn hoặc refactor theo quy tắc rõ ràng, và duy trì đều đặn thay vì chạy theo số lượng PR.
 
 ---
 
-## Những gì học được
+## Điều tôi rút ra và áp dụng
 
-### Tư duy phát triển phần mềm với AI
-- **Talk first, code last:** Ưu tiên thảo luận, phân tích vấn đề và thống nhất giải pháp trước khi bắt đầu viết code.
-- **Goal-oriented prompting:** Tập trung mô tả mục tiêu và kết quả mong muốn thay vì hướng dẫn AI từng bước thực hiện.
-- **Prompt for divergence:** Yêu cầu AI đề xuất nhiều hướng giải quyết, phân tích ưu nhược điểm trước khi lựa chọn giải pháp tối ưu.
-- **Human-AI collaboration:** Con người đóng vai trò định hướng, đưa ra quyết định và kiểm soát chất lượng, trong khi AI Agent hỗ trợ triển khai các tác vụ kỹ thuật.
+- Trước khi bắt tay vào code hay nhờ AI hỗ trợ, nên dành thời gian phân tích bài toán và thống nhất thiết kế trước; chia nhỏ thay đổi thành các PR vừa tầm để dễ kiểm tra và ít xung đột.
+- Khi dùng các công cụ AI coding, nên nêu rõ mục tiêu đầu ra và các ràng buộc kỹ thuật, có thể yêu cầu AI đưa ra vài phương án kèm ưu/nhược điểm để mình chọn thay vì làm theo phương án đầu tiên.
+- Với Open Source, đóng góp không chỉ là viết tính năng mới — đọc hiểu codebase, sửa lỗi nhỏ, cập nhật tài liệu và kiên nhẫn xử lý góp ý từ maintainer cũng rất giá trị. Tôi dự định thử tìm các repo phù hợp với stack quen thuộc (Java, Spring Boot, React/TypeScript) để tập đóng góp từ những issue nhỏ.
 
-### Quy trình phát triển phần mềm với AI Agent
-- **Talk → Decide → Ticket → Build:** Quy trình phát triển phần mềm bắt đầu từ thảo luận với AI, thống nhất giải pháp, tạo task và để AI Agent thực hiện.
-- **AI-driven development:** Sử dụng AI Agent để hỗ trợ viết code, refactor, kiểm thử và tạo Pull Request trên GitHub.
-- **Centralized agent control:** Tổ chức một thư mục quản lý tập trung chứa tài liệu, skills và hướng dẫn để AI Agent có thể làm việc với nhiều repositories và môi trường khác nhau.
-- **Small Pull Requests:** Chia nhỏ các thay đổi trong source code để dễ review, kiểm thử, đánh giá rủi ro và tự động merge khi đáp ứng điều kiện an toàn.
+## Cảm nhận sau buổi Community Day
 
-### Tư duy đóng góp mã nguồn mở
-- **Open Source Mindset:** Đóng góp mã nguồn mở không chỉ là viết code mà còn bao gồm tìm hiểu hệ thống, đọc tài liệu, trao đổi với maintainers và tuân thủ quy trình phát triển của dự án.
-- **Consistency over Quantity:** Ưu tiên duy trì đóng góp đều đặn và có chất lượng thay vì chỉ tập trung vào số lượng Pull Request.
-- **Overcoming Contribution Barriers:** Hiểu được những khó khăn thường gặp như thời gian review kéo dài, sự cạnh tranh trong việc nhận issues và tâm lý thiếu tự tin khi đóng góp vào các dự án lớn.
-- **Community Collaboration:** Học cách giao tiếp, tiếp nhận feedback và phối hợp với maintainers cũng như những contributors khác.
+Không khí buổi workshop khá gần gũi vì các diễn giả chia sẻ thẳng những khó khăn gặp phải chứ không chỉ nói lý thuyết suông. Điều tôi ấn tượng nhất là góc nhìn về sự kiên trì khi làm Open Source và vai trò ngày càng lớn của tư duy thiết kế hệ thống khi AI đã làm tốt dần phần viết code lặp lại.
 
 ---
 
-## Ứng dụng vào công việc
-- **Áp dụng AI-driven workflow:** Sử dụng quy trình *Talk → Decide → Ticket → Build* khi phát triển các chức năng mới trong dự án.
-- **Improve prompting skills:** Mô tả rõ yêu cầu, mục tiêu, constraints và expected outcomes để AI đề xuất giải pháp hiệu quả hơn.
-- **Integrate AI coding agents:** Sử dụng Codex hoặc các AI coding tools để hỗ trợ phân tích source code, phát triển tính năng, refactor và debugging.
-- **Implement GitHub Pull Request workflow:** Chia nhỏ công việc thành các Pull Request độc lập, kết hợp code review và automated testing trước khi merge.
-- **Start Open Source Contributing:** Tìm kiếm những repositories phù hợp với kiến thức hiện tại, ưu tiên các dự án sử dụng Java, Spring Boot, React hoặc TypeScript.
-- **Find Good First Issues:** Sử dụng GitHub labels như `good first issue`, `help wanted`, `triaged` để lựa chọn những issues phù hợp với năng lực.
-
----
-
-## Trải nghiệm trong event
-
-Tham gia workshop *FCAJ Community Day* tại TP.HCM giúp tôi có góc nhìn thực tế hơn về cách AI đang thay đổi quy trình phát triển phần mềm tại các doanh nghiệp công nghệ. Đồng thời, tôi cũng hiểu rõ hơn những cơ hội và khó khăn khi bắt đầu đóng góp cho các dự án mã nguồn mở lớn.
-
-### Học hỏi từ kinh nghiệm thực tế của diễn giả
-- Diễn giả chia sẻ những kinh nghiệm thực tế trong quá trình xây dựng và vận hành mô hình Software Factory với sự tham gia của AI Agent.
-- Hiểu rõ hơn cách doanh nghiệp sử dụng AI để tự động hóa quá trình phát triển phần mềm, từ phân tích yêu cầu đến viết code, tạo Pull Request và kiểm thử.
-- Diễn giả chia sẻ những khó khăn khi bắt đầu tham gia cộng đồng Open Source, bao gồm thời gian chờ review kéo dài và sự cạnh tranh trong việc lựa chọn issues.
-- Ngay cả khi đã có nền tảng lập trình, việc đóng góp vào các dự án lớn vẫn đòi hỏi khả năng đọc hiểu source code, tuân thủ quy trình và kiên trì xử lý feedback từ maintainer.
-
-### Bài học rút ra
-- AI không chỉ là công cụ viết code mà có thể tham gia vào nhiều giai đoạn của Software Development Life Cycle (SDLC).
-- Tư duy giải quyết vấn đề và thiết kế hệ thống ngày càng quan trọng khi AI có khả năng tự động thực hiện nhiều tác vụ lập trình.
-- **Start small, stay consistent:** Bắt đầu từ những công việc nhỏ, phù hợp với năng lực và duy trì đóng góp thường xuyên.
-- **Issue selection matters:** Lựa chọn đúng issue giúp tiết kiệm thời gian, giảm khó khăn và nâng cao khả năng hoàn thành Pull Request.
-
----
-
-## Một số hình ảnh khi tham gia sự kiện
+## Hình ảnh tại sự kiện
 
 ![Ảnh sự kiện 2](/images/4-EventParticipated/4.2-Event2/event2-1.jpg)
-
-> **Tổng kết:** Sự kiện giúp tôi tiếp cận mô hình Software Factory với quy trình *Talk → Decide → Ticket → Build* và cách phối hợp AI coding agents hiệu quả, đồng thời trang bị hướng tiếp cận thực tế để bắt đầu đóng góp vào các dự án mã nguồn mở.

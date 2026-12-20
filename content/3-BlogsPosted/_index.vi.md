@@ -1,12 +1,22 @@
 ---
-title: "Các bài blog đã đăng"
-date: 2026-12-10
+title: "Các bài blogs đã đăng"
+date: 2026-12-19
 weight: 3
 chapter: false
-draft: true
-pre: " <b> 3. </b> "
+draft: false
+pre: "<b>3. </b>"
 ---
 
-Chỉ ghi là đã đăng khi có URL bài thật, ngày đăng, tên tác giả và nội dung đóng góp. Ba mục bên dưới đang là khung.
+### Blog 1 – Tối ưu chi phí cho backend serverless xử lý 3 triệu yêu cầu mỗi tháng
+
+Nhóm em so sánh hai cấu hình trên AWS Pricing Calculator cho một website bán hàng tại Region Singapore. Bốn thay đổi giúp chi phí ước tính giảm từ **62,26 xuống 12,73 USD/tháng**. Riêng DynamoDB lại tăng 0,37 USD khi chuyển sang On-Demand. Bài viết giải thích vì sao nhóm vẫn chọn phương án này.
+
+### Blog 2 – Frontend chạy được nhưng vì sao API lại trả về HTML?
+
+Một yêu cầu xem sản phẩm trả về `200 OK`, nhưng React lại báo lỗi khi đọc JSON. Nhóm em lần theo phản hồi từ API Gateway qua CloudFront để giải thích vì sao trình duyệt nhận được `index.html` và cách giữ đúng mã lỗi khi giao diện và API dùng chung tên miền.
+
+### Blog 3 – Cách Amazon CloudFront giảm tải cho máy chủ gốc khi phân phối GTA VI
+
+Khi 10.000 người cùng tải một phần của trò chơi mà cache còn trống, bao nhiêu yêu cầu sẽ đến máy chủ gốc? Nhóm em phân tích số liệu từ đợt phát hành GTA VI và dùng ví dụ của AWS để giải thích cách CloudFront gộp yêu cầu, lưu dữ liệu qua nhiều tầng và giảm tải cho Amazon S3.
 
 {{% children /%}}

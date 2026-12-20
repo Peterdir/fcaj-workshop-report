@@ -1,33 +1,40 @@
 ---
 title: "Chuẩn bị"
-date: 2026-12-10
+date: 2026-12-08
 weight: 2
 chapter: false
 pre: " <b> 5.2. </b> "
-draft: true
+draft: false
 params:
   owner: "Vi"
   contributors: ["Nhật Anh","Duy"]
   report_section: "5.2"
 ---
 
-## Đầu vào cần có
+## 1. Tài khoản và dịch vụ cần có trước
 
-Tài khoản AWS có quyền theo phân công, Region đã xác nhận, Budget/cảnh báo, Telegram bot, danh sách agent và quyền đọc source frontend/backend. Backend Lambda dùng Node.js 22.x/arm64 theo cấu hình nguồn. Không tạo tài nguyên hay nhập secret trong bước viết báo cáo này.
+- **Tài khoản AWS:** có quyền tạo và cấu hình các dịch vụ trong kiến trúc (Cognito, SSM Parameter Store, IAM, DynamoDB, SQS, Lambda, API Gateway, S3, CloudFront, WAF, CloudWatch, SNS, CloudTrail). Nếu dùng chung tài khoản lab, ghi lại tài nguyên bạn tạo để nhận diện và dọn dẹp sau.
+- **Telegram Bot:** tạo bot demo của bạn qua BotFather và giữ riêng Bot Token. Nhập token trực tiếp vào SSM Parameter Store khi triển khai.
+- **Mã nguồn dự án:** clone hai repository backend và frontend về máy.
 
-## Chuẩn bị môi trường
+## 2. Tạo cảnh báo ngân sách
 
-1. Ghi Account/Region/environment và owner vào ledger; xác nhận Sydney hay Singapore trước khi dùng ARN hoặc URL. WAF scope CloudFront được quản lý tại `us-east-1` theo thiết kế v3.
-2. Vi chuẩn bị Cognito, IAM, các SSM SecureString và budget. Hoài Nam chuẩn bị data/queue/REST; Trung Nam chuẩn bị logging; Duy chuẩn bị bot/WS/hosting. Theo dependency, tạo log group trước khi gọi Lambda.
-3. Cài Git và Node phù hợp `engines` trong repo. Dùng `npm.cmd ci` để cài đúng lockfile; backend `npm.cmd run check`, frontend `npm.cmd test`. Lưu lệnh, phiên bản và kết quả ở ngày thực hiện, không lấy test cũ làm kết quả mới.
-4. Phân biệt mock local, manual-demo và cdk-test. Bot, data, secrets và endpoints của CDK dùng riêng. Không ghi token/password/JWT/ticket vào Git.
+Trong AWS Billing and Cost Management, mở **Budgets → Create budget** và tạo ngân sách chi phí theo tháng cho tài khoản này. Chọn hạn mức phù hợp với lab của bạn rồi thêm cảnh báo email ở ngưỡng bạn chọn. Xác nhận ngân sách xuất hiện trong **Budgets** trước khi tạo tài nguyên. Đây là cảnh báo, không phải giới hạn chi tiêu. Ở mục 5.6, dùng tên và hạn mức ngân sách bạn vừa tạo; `OmniInbox-Monthly-Budget` là tên ví dụ của nhóm.
 
-## Checklist trước tích hợp
+## 3. Công cụ cài đặt trên máy
 
-| Đầu vào | Nội dung cần bàn giao | Hiện trạng báo cáo |
+| Công cụ | Phiên bản / Yêu cầu | Mục đích sử dụng |
 | --- | --- | --- |
-| Security | Pool/client ID, role ARN, parameter path; không có giá trị secret | Chờ xác nhận đủ |
-| Data/API | 4 bảng, queue/mapping, REST origin, JWT authorizer/CORS | Chờ evidence |
-| Edge | CloudFront public API base URL, OAC/WAF và origin guard | Chờ hoàn thiện |
-| WS | `wss://…/prod` và management endpoint đúng loại | Có ghi nhận dựng ban đầu; chờ tích hợp |
-| Frontend | Commit và build cloud với cấu hình public đúng | Chờ deployment evidence |
+| **Node.js & npm** | Node.js 22.x | Khớp runtime Lambda (Node.js 22.x / arm64), chạy unit test, đóng gói ZIP và build frontend |
+| **AWS CLI** | v2 | Chạy các lệnh kiểm thử AWS từ máy cá nhân |
+| **Git** | Bản mới ổn định | Lấy một revision mã nguồn cụ thể và xem thay đổi |
+| **OpenSSL** | Trên Windows, mở Git Bash và chạy `openssl version` để kiểm tra. | Tạo hai chuỗi bí mật dùng cho webhook và CloudFront ở mục 5.3.1. |
+| **Trình duyệt & curl** | Chrome/Edge + curl (hoặc Postman) | Kiểm thử giao diện nhân viên, Simulator, webhook và origin guard |
+
+## 4. Phân vùng AWS và quy ước triển khai
+
+- **Vùng AWS:** triển khai các tài nguyên theo vùng tại **Asia Pacific (Sydney)**, vùng cố định của môi trường AWS Project (Lift Off Soon). Dùng `ap-southeast-2` cho AWS CLI, endpoint dịch vụ và ARN của tài nguyên theo vùng. Quản lý **AWS WAF cho CloudFront** tại **US East (N. Virginia) – us-east-1**.
+
+{{% notice warning %}}
+**Quy tắc an toàn bí mật:** không gửi qua nhóm chat, không ghi vào báo cáo hoặc commit lên Git các thông tin như Telegram Bot Token, Webhook Secret, Origin Verify Secret, mật khẩu nhân viên demo và JWT/ticket. Mọi ảnh chụp màn hình phải che giá trị bí mật trước khi lưu.
+{{% /notice %}}

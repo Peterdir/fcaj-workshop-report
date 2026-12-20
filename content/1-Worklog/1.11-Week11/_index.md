@@ -3,7 +3,7 @@ title: "Week 11 worklog"
 date: 2026-12-11
 weight: 11
 chapter: false
-draft: true
+draft: false
 pre: " <b> 1.11. </b> "
 ---
 
@@ -11,20 +11,21 @@ pre: " <b> 1.11. </b> "
 
 **Period:** 07/12/2026 – 11/12/2026
 
-- Complete the technical blog post on 09/12/2026.
-- Deploy assigned project components (Telegram Bot, WebSocket API, outbound Lambda, S3/CloudFront hosting) and gather evidence for the workshop report.
+- Verify WebSocket real-time push and Telegram two-way messaging after IAM `ManageConnections` scoping.
+- Deploy frontend hosting using private Amazon S3, Origin Access Control (OAC), and Amazon CloudFront, write technical blogs, and prepare bilingual workshop documentation and authentication test evidence.
 
 ## Tasks carried out this week
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon – Tue | - Study DynamoDB query optimization and confirm required inputs/IAM permissions with the team before deployment | 07/12/2026 | 08/12/2026 | <https://000039.awsfcaj.com><br>Team documentation |
-| Wed | - Write the technical blog post sharing AWS knowledge learned during the internship<br>- Set up Telegram Bot, store token in SSM Parameter Store, and deploy WebSocket API (`omni-ws-handler`) | 09/12/2026 | 09/12/2026 | Team documentation<br><https://core.telegram.org/bots/api> |
-| Thu – Fri | - Deploy `omni-outbound-sender` Lambda and configure S3 private + OAC + CloudFront for the frontend<br>- Capture screenshots, document assigned sections in Hugo format, and update worklog | 10/12/2026 | 11/12/2026 | Team documentation<br><https://docs.aws.amazon.com/> |
+| Mon | - After `execute-api:ManageConnections` permissions are added for the WebSocket API, verify one-time ticket auth (`wscat`), `PING`/`PONG`, and `clientType` filtering<br>- Register the Telegram Webhook with `X-Telegram-Bot-Api-Secret-Token` and test live two-way Telegram ↔ Portal messaging | 07/12/2026 | 07/12/2026 | [WebSocket IAM](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-control-access-iam.html)<br><https://core.telegram.org/bots/api> |
+| Tue | - Create a private Amazon S3 bucket in Sydney (`ap-southeast-2`) with Block Public Access enabled<br>- Complete AWS Support account verification for CloudFront, create the CloudFront distribution with OAC, and configure the `/prod/*` API origin behavior and `x-omni-origin-verify` custom header with the team | 08/12/2026 | 08/12/2026 | [Amazon CloudFront OAC](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) |
+| Wed | - Upload the frontend Vite build (`dist/`), run CloudFront invalidations, and fix the `AccessDenied` error on `/#login` (default root object and bucket policy)<br>- Coordinate production CORS configuration with the REST API owner | 09/12/2026 | 09/12/2026 | Team repository & docs |
+| Thu | - Coordinate authentication test cases with the team (missing/reused/expired WebSocket ticket `401`, invalid Telegram webhook secret `403`)<br>- Write technical blogs and capture clean, redacted screenshots for Workshop sections `5.3.4` and `5.3.6` | 10/12/2026 | 10/12/2026 | [Blogs Posted](../../3-blogsposted/) |
+| Fri | - Draft bilingual VI/EN workshop instructions for assigned modules and review deployed configurations against the architecture diagram with the team<br>- Update weekly worklog | 11/12/2026 | 11/12/2026 | [Workshop](../../5-workshop/) |
 
 ## Week 11 achievements
 
-- Finished writing the technical blog post on 09/12/2026.
-- Stored the Telegram Bot token in SSM Parameter Store and deployed `omni-ws-handler`, the WebSocket API, and `omni-outbound-sender` on AWS.
-- Set up a private S3 bucket with OAC and CloudFront distribution to host the frontend build.
-- Documented assigned workshop sections (Telegram, WebSocket, outbound, hosting) with screenshots and aligned them with the team repository.
+- Verified one-time WebSocket ticket authentication, real-time event push, and live two-way Telegram messaging across the Serverless pipeline.
+- Deployed the private S3 + OAC + CloudFront distribution serving both static frontend assets and uncached `/prod/*` API/webhook routes over HTTPS.
+- Resolved CloudFront account verification and `/#login` `AccessDenied` issues, completed technical blogs, and handed over bilingual documentation and evidence screenshots for sections `5.3.4` and `5.3.6`.

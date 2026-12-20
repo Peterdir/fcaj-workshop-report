@@ -1,33 +1,40 @@
 ---
 title: "Prerequisites"
-date: 2026-12-10
+date: 2026-12-08
 weight: 2
 chapter: false
 pre: " <b> 5.2. </b> "
-draft: true
+draft: false
 params:
   owner: "Vi"
   contributors: ["Nhật Anh","Duy"]
   report_section: "5.2"
 ---
 
-## Required inputs
+## 1. Required Accounts & Services
 
-An AWS account with assigned permissions, a confirmed Region, budget/alerts, a Telegram bot, agent identities and access to both application repositories. The source configures Lambda for Node.js 22.x/arm64. Report authoring itself does not create resources or enter secrets.
+- **AWS Account:** permissions to create and configure the services in the architecture (Cognito, SSM Parameter Store, IAM, DynamoDB, SQS, Lambda, API Gateway, S3, CloudFront, WAF, CloudWatch, SNS, and CloudTrail). In a shared lab account, record resources you create so you can identify and remove them during cleanup.
+- **Telegram Bot:** create your demo bot via BotFather in advance and keep its Bot Token private. Enter it directly into SSM Parameter Store during deployment.
+- **Project Source Code:** clone the backend and frontend repositories locally.
 
-## Preparation
+## 2. Set a budget alert
 
-1. Record account, Region, environment and owner; confirm Sydney or Singapore before using ARNs and URLs. The v3 design manages CloudFront-scoped WAF in `us-east-1`.
-2. Vi prepares Cognito/IAM/SSM/budget, Hoài Nam data/queues/REST, Trung Nam logging and Duy bot/WS/hosting. Create log groups before invoking Lambda where required by dependencies.
-3. Install Git and a Node version compatible with repository engines. Use `npm.cmd ci` with the lockfile, backend `npm.cmd run check` and frontend `npm.cmd test`. Record commands, versions and dated results instead of reusing historical test results.
-4. Separate local mock, manual-demo and cdk-test. CDK uses separate bot/data/secrets/endpoints. Keep tokens/passwords/JWTs/tickets out of Git.
+In AWS Billing and Cost Management, open **Budgets → Create budget** and create a monthly cost budget for this account. Choose a limit that fits your own lab, then add an email alert at a threshold you select. Confirm the budget appears under **Budgets** before creating resources. This is an alert, not a spending cap. In section 5.6, use the budget name and limit you created; `OmniInbox-Monthly-Budget` is the team's example name.
 
-## Integration checklist
+## 3. Local Tools
 
-| Input | Handoff | Report status |
+| Tool | Version / Requirement | Purpose |
 | --- | --- | --- |
-| Security | Pool/client IDs, role ARNs, parameter paths without secret values | Awaiting complete confirmation |
-| Data/API | Four tables, queue/mapping, REST origin, authorizer/CORS | Awaiting evidence |
-| Edge | Public CloudFront API URL, OAC/WAF and origin guard | Incomplete |
-| WS | Correct connection and management URLs | Initial setup recorded; integration pending |
-| Frontend | Commit and cloud build with correct public configuration | Awaiting deployment evidence |
+| **Node.js & npm** | Node.js 22.x | Matches Lambda runtime (Node.js 22.x / arm64) for tests, ZIP packaging, and frontend builds |
+| **AWS CLI** | v2 | Runs AWS verification commands from your computer |
+| **Git** | Latest stable | Retrieve a specific source revision and inspect changes |
+| **OpenSSL** | On Windows, open Git Bash and run `openssl version` to check that OpenSSL is available. | Generate the webhook secret and the CloudFront origin secret in section 5.3.1. |
+| **Browser & curl** | Chrome/Edge + curl (or Postman) | Tests the Staff Portal, Simulator, webhook endpoints, and origin guard |
+
+## 4. Regions & Resource Conventions
+
+- **AWS Region:** deploy regional resources in **Asia Pacific (Sydney)**, the region assigned to the Lift Off Soon AWS Project environment. Use `ap-southeast-2` for the AWS CLI, service endpoints, and regional resource ARNs. Manage **AWS WAF for CloudFront** in **US East (N. Virginia) – us-east-1**.
+
+{{% notice warning %}}
+**Secret Hygiene:** never share in group chats, paste into reports, or commit to Git any Telegram Bot Token, Webhook Secret, Origin Verify Secret, demo user password, or JWT/ticket. Redact all sensitive values before saving screenshots.
+{{% /notice %}}

@@ -3,11 +3,11 @@ title: "Tự đánh giá"
 date: 2026-12-17
 weight: 6
 chapter: false
-draft: true
+draft: false
 pre: " <b> 6. </b> "
 ---
 
-Trong thời gian thực tập tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ **28/09/2026** đến **18/12/2026**, tôi có dịp làm quen và thực hành trực tiếp các dịch vụ AWS từ nền tảng (IAM, VPC, EC2, S3, RDS) đến kiến trúc Serverless.
+Trong thời gian thực tập tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ **01/10/2026** đến **18/12/2026**, tôi có dịp làm quen và thực hành trực tiếp các dịch vụ AWS từ nền tảng (IAM, VPC, EC2, S3, RDS) đến kiến trúc Serverless.
 
 Quá trình làm việc giúp tôi hiểu rõ hơn cách các dịch vụ AWS kết nối với nhau ngoài thực tế thay vì chỉ làm từng bài lab rời rạc, đặc biệt là khâu đọc log, kiểm tra quyền IAM, xử lý lỗi CloudFront/S3 và phối hợp bàn giao thông số với các thành viên trong nhóm.
 

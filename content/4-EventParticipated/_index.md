@@ -3,7 +3,7 @@ title: "Events participated"
 date: 2026-12-17
 weight: 4
 chapter: false
-draft: true
+draft: false
 pre: " <b> 4. </b> "
 ---
 

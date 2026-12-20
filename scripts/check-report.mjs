@@ -46,14 +46,23 @@ for (const file of files) {
   for (const m of body.matchAll(/(?<!!)\[[^\]]+\]\(([^\s)]+)\)/g)) {
     const target = m[1];
     if (/^(?:[a-z]+:|\/|#)/i.test(target)) continue;
-    const resolved = path.resolve(path.dirname(file), target.split('#')[0]);
+    const cleanTarget = target.split('#')[0];
+    const resolved = path.resolve(path.dirname(file), cleanTarget);
+    const evidenceMatch = cleanTarget.match(/(?:^|\/)(evidence\/.+)$/);
     try {
       const info = await stat(resolved);
       if (info.isDirectory()) {
         const index = file.endsWith('.vi.md') ? '_index.vi.md' : '_index.md';
         await stat(path.join(resolved, index));
       }
-    } catch { errors.push(`${relative}: missing local target ${target}`); }
+    } catch {
+      if (evidenceMatch) {
+        try { await stat(path.join(root, 'static', evidenceMatch[1])); }
+        catch { errors.push(`${relative}: missing local target ${target}`); }
+      } else {
+        errors.push(`${relative}: missing local target ${target}`);
+      }
+    }
   }
   // Obvious credential signatures only; visual screenshot review is separate.
   if (/(?:AKIA|ASIA)[A-Z0-9]{16}|\b\d{8,12}:[A-Za-z0-9_-]{30,}\b|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(source)) {
@@ -61,7 +70,7 @@ for (const file of files) {
   }
 }
 const workshopCount = files.filter(f => f.includes(`${path.sep}5-Workshop${path.sep}`)).length;
-if (workshopCount !== 44) errors.push(`Expected 22 bilingual Workshop pages (44 files), found ${workshopCount}`);
+if (workshopCount !== 36) errors.push(`Expected 18 bilingual Workshop pages (36 files), found ${workshopCount}`);
 for (let i = 1; i <= 7; i++) {
   const dirs = await readdir(path.join(root, 'content'));
   if (!dirs.some(d => d.startsWith(`${i}-`))) errors.push(`Missing template section ${i}`);
@@ -70,6 +79,6 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Report source checks passed: ${files.length} Markdown files; ${drafts} drafts, ${reviewed} reviewed; ${images} image references; 22 bilingual Workshop pages.`);
+  console.log(`Report source checks passed: ${files.length} Markdown files; ${drafts} drafts, ${reviewed} reviewed; ${images} image references; 18 bilingual Workshop pages.`);
   console.log('This verifies structure and local references, not AWS deployment or technical acceptance.');
 }

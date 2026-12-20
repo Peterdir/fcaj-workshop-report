@@ -12,6 +12,22 @@ async function walk(dir) {
     else if (entry.name.endsWith('.md')) files.push(full);
   }
 }
+async function statCaseInsensitive(targetPath) {
+  try { return { resolvedPath: targetPath, info: await stat(targetPath) }; }
+  catch {
+    const rel = path.relative(root, targetPath);
+    if (rel.startsWith('..')) throw new Error('outside root');
+    let cur = root;
+    for (const seg of rel.split(path.sep).filter(Boolean)) {
+      const entries = await readdir(cur);
+      const match = entries.find(e => e.toLowerCase() === seg.toLowerCase());
+      if (!match) throw new Error('not found');
+      cur = path.join(cur, match);
+    }
+    return { resolvedPath: cur, info: await stat(cur) };
+  }
+}
+
 await walk(path.join(root, 'content'));
 let drafts = 0;
 let reviewed = 0;
@@ -50,14 +66,14 @@ for (const file of files) {
     const resolved = path.resolve(path.dirname(file), cleanTarget);
     const evidenceMatch = cleanTarget.match(/(?:^|\/)(evidence\/.+)$/);
     try {
-      const info = await stat(resolved);
+      const { resolvedPath, info } = await statCaseInsensitive(resolved);
       if (info.isDirectory()) {
         const index = file.endsWith('.vi.md') ? '_index.vi.md' : '_index.md';
-        await stat(path.join(resolved, index));
+        await stat(path.join(resolvedPath, index));
       }
     } catch {
       if (evidenceMatch) {
-        try { await stat(path.join(root, 'static', evidenceMatch[1])); }
+        try { await statCaseInsensitive(path.join(root, 'static', evidenceMatch[1])); }
         catch { errors.push(`${relative}: missing local target ${target}`); }
       } else {
         errors.push(`${relative}: missing local target ${target}`);
